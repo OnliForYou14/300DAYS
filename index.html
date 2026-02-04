@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Evana ✦ 300 Days</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 🔒 SHARED BACKGROUND */
+body {
+  height: 100vh;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(150,90,255,0.22), transparent 40%),
+    radial-gradient(circle at 80% 85%, rgba(90,60,200,0.22), transparent 45%),
+    linear-gradient(180deg, #0c0616, #040206);
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  color: #f5f2ff;
+}
+
+/* STARS */
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: twinkle 4s infinite alternate;
+}
+
+/* ORBS */
+.orb {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(160,100,255,0.18), transparent 70%);
+  filter: blur(35px);
+  animation: drift 22s infinite alternate ease-in-out;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to { opacity: 0.8; }
+}
+
+@keyframes drift {
+  from { transform: translate(0,0); }
+  to { transform: translate(80px,-60px); }
+}
+
+/* PAGE SYSTEM */
+.page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.02);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+  z-index: 2;
+}
+
+.page.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.content {
+  max-width: 540px;
+}
+
+/* TEXT */
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+}
+
+.line {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 4.5vw, 1.9rem);
+  margin: 20px 0;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.line.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hint {
+  position: absolute;
+  bottom: 36px;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.date {
+  margin-top: 20px;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  letter-spacing: 1px;
+}
+.final-note {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 999;
+}
+
+.final-note.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.note-box {
+  background: linear-gradient(145deg, #d8c3ff, #b892ff);
+  color: #14001f;
+  padding: 20px 24px;
+  border-radius: 18px;
+  max-width: 280px;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.4;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  transform: scale(0.9);
+  transition: transform 0.4s ease;
+}
+
+.final-note.show .note-box {
+  transform: scale(1);
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+  <div class="content">
+    <h1>For Evana</h1>
+    <div class="subtitle">300 Days of Us</div>
+    <div class="subtitle" style="margin-top:20px;font-style:italic;">
+      300 days ago, my life quietly changed.
+    </div>
+    <div class="date">APRIL 10, 2025 — ∞</div>
+  </div>
+  <div class="hint">Tap anywhere</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+  <div class="content">
+    <div class="line">You were never loud.</div>
+    <div class="line">But you were always felt.</div>
+    <div class="line">The way you care is quiet,</div>
+    <div class="line">but it’s deep.</div>
+    <div class="line">You notice things</div>
+    <div class="line">most people miss.</div>
+    <div class="line">And you feel things</div>
+    <div class="line">more than you show.</div>
+  </div>
+  <div class="hint">Tap anywhere</div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+  <div class="content">
+    <div class="line">You make things feel lighter.</div>
+    <div class="line">You make silence comfortable.</div>
+    <div class="line">You make chaos slow down.</div>
+    <div class="line">Somehow,</div>
+    <div class="line">you feel like home.</div>
+  </div>
+  <div class="hint">Tap anywhere</div>
+</section>
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+  <div class="content">
+    <div class="line">Loving you</div>
+    <div class="line">made me slower.</div>
+    <div class="line">Softer.</div>
+    <div class="line">More patient</div>
+    <div class="line">than I used to be.</div>
+    <div class="line">You didn’t try to change me.</div>
+    <div class="line">You just did—</div>
+    <div class="line">by being you.</div>
+  </div>
+  <div class="hint">Tap anywhere</div>
+</section>
+<!-- PAGE 5 -->
+<section class="page" id="page5">
+  <div class="content">
+    <div class="line">There were days</div>
+    <div class="line">I wasn’t at my best.</div>
+    <div class="line">Days I felt heavy,</div>
+    <div class="line">unsure,</div>
+    <div class="line">lost in my own head.</div>
+    <div class="line">You helped me</div>
+    <div class="line">without trying to.</div>
+    <div class="line">Just by staying.</div>
+  </div>
+  <div class="hint">Tap anywhere</div>
+</section>
+<!-- PAGE 6 -->
+<section class="page" id="page6">
+  <div class="content">
+    <div class="line">Thank you</div>
+    <div class="line">for your patience.</div>
+    <div class="line">For your calm</div>
+    <div class="line">when mine ran out.</div>
+    <div class="line">For choosing me</div>
+    <div class="line">in quiet ways</div>
+    <div class="line">every day.</div>
+  </div>
+  <div class="hint">Tap anywhere</div>
+</section>
+<!-- PAGE 7 -->
+<section class="page" id="page7">
+  <div class="content">
+    <div class="line">You don’t have to try</div>
+    <div class="line">to be special.</div>
+    <div class="line">The way you speak,</div>
+    <div class="line">the way you think,</div>
+    <div class="line">the way you exist —</div>
+    <div class="line">it already is.</div>
+  </div>
+  <div class="hint">Tap anywhere</div>
+</section>
+<!-- PAGE 8 -->
+<section class="page" id="page8">
+  <div class="content">
+    <div class="line">I don’t love you</div>
+    <div class="line">because I need you.</div>
+    <div class="line">I love you</div>
+    <div class="line">because I choose you.</div>
+    <div class="line">Today.</div>
+    <div class="line">And every day after.</div>
+  </div>
+  <div class="hint">Tap anywhere</div>
+</section>
+<!-- PAGE 9 -->
+<section class="page" id="page9">
+  <div class="content">
+    <div class="line">300 days.</div>
+    <div class="line">Not perfect days.</div>
+    <div class="line">Not easy days.</div>
+    <div class="line">Just real ones.</div>
+    <div class="line">Days we chose</div>
+    <div class="line">to stay,</div>
+    <div class="line">to grow,</div>
+    <div class="line">to understand.</div>
+    <div class="line">300 days of us.</div>
+  </div>
+  <div class="hint">Tap anywhere</div>
+</section>
+<!-- PAGE 10 : FINAL PAGE -->
+<section class="page" id="page10">
+  <div class="content final-page">
+    <div class="line">Here.</div>
+    <div class="line">Now.</div>
+    <div class="line">Always.</div>
+
+    <div class="line spacer"></div>
+
+    <div class="line">With you.</div>
+    <div class="line">In all ways.</div>
+
+    <div class="line spacer"></div>
+
+    <div class="line final-line">
+      Forever starts in quiet moments like this.
+    </div>
+  </div>
+  <div class="hint">Tap anywhere</div>
+<!-- Final Note Popup -->
+<div class="final-note" id="finalNote">
+  <div class="note-box">
+    I’m really grateful we found each other.  
+    Thank you for being you. 💜
+  </div>
+</div>
+
+</section>
+
+
+
+<script>
+/* CREATE STARS ONCE */
+for (let i = 0; i < 70; i++) {
+  const s = document.createElement("div");
+  s.className = "star";
+  const size = Math.random() * 2 + 1;
+  s.style.width = size + "px";
+  s.style.height = size + "px";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.top = Math.random() * 100 + "vh";
+  s.style.animationDelay = Math.random() * 4 + "s";
+  document.body.appendChild(s);
+}
+
+/* CREATE ORBS ONCE */
+for (let i = 0; i < 2; i++) {
+  const o = document.createElement("div");
+  o.className = "orb";
+  o.style.left = Math.random() * 80 + "vw";
+  o.style.top = Math.random() * 80 + "vh";
+  document.body.appendChild(o);
+}
+
+/* PAGE LOGIC */
+const pages = document.querySelectorAll(".page");
+let currentPage = 0;
+let lineIndex = 0;
+
+document.body.addEventListener("click", () => {
+  const lines = pages[currentPage].querySelectorAll(".line");
+
+  if (lines.length && lineIndex < lines.length) {
+    lines[lineIndex].classList.add("show");
+    lineIndex++;
+    return;
+  }
+
+  pages[currentPage].classList.remove("active");
+  currentPage++;
+  lineIndex = 0;
+
+  if (currentPage < pages.length) {
+    pages[currentPage].classList.add("active");
+  }
+});
+const finalPage = document.getElementById("page10");
+const finalLines = finalPage.querySelectorAll(".line");
+const finalNote = document.getElementById("finalNote");
+
+let finalTapCount = 0;
+let finalSequenceDone = false;
+
+finalPage.addEventListener("click", () => {
+  // If note already shown, do nothing
+  if (finalSequenceDone) return;
+
+  // If still revealing lines
+  if (finalTapCount < finalLines.length) {
+    finalLines[finalTapCount].style.opacity = "1";
+    finalLines[finalTapCount].style.transform = "translateY(0)";
+    finalTapCount++;
+    return;
+  }
+
+  // One extra tap AFTER last line
+  finalSequenceDone = true;
+  finalNote.classList.add("show");
+
+  // After 2 seconds, go back to Page 1
+  setTimeout(() => {
+    goToPage(0); // assuming page 1 = index 0
+    finalNote.classList.remove("show");
+    finalTapCount = 0;
+    finalSequenceDone = false;
+  }, 2000);
+});
+
+</script>
+
+</body>
+</html>
